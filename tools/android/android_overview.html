@@ -115,7 +115,7 @@ data.put("item", stockSubscription.getItems()[0]);
 String format = new MpnBuilder().data(data).build();
 sub.setNotificationFormat(format);
 sub.setTriggerExpression("Double.parseDouble($[2])&gt;45.0");
-client.subscribe(sub, true);
+client.subscribe(sub);
 </code></pre>
 
 The notification format lets you specify how to format the notification message. It can contain a special syntax that lets you compose the message with the content of the subscription updates (see §5.4.1 of the <a href="https://lightstreamer.com/docs/ls-server/7.1.1/General%20Concepts.pdf">General Concepts guide</a>).

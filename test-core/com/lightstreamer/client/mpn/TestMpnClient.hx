@@ -175,7 +175,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged ACTIVE")
     .await("onStatusChanged SUBSCRIBED")
@@ -229,7 +229,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onSubscription")
     .then(() -> {
@@ -261,7 +261,7 @@ class TestMpnClient extends utest.Test {
       client.connect();
       client.registerForMpn(device);
       sub.setTriggerExpression("true"); // so we are sure that the item becomes triggered
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged ACTIVE")
     .await("onStatusChanged SUBSCRIBED")
@@ -279,7 +279,7 @@ class TestMpnClient extends utest.Test {
   }
 
   /**
-   * Verifies that, when the client overrides an active subscription using the coalescing option, the changes
+   * Verifies that, when the client activates a matching MPN subscription, the changes
    * are propagated back to the subscription.
    * <p>
    * The following scenario is exercised:
@@ -287,7 +287,7 @@ class TestMpnClient extends utest.Test {
    * <li>the client subscribes to an item</li>
    * <li>the client creates a copy of the subscription</li>
    * <li>the client modifies a few parameters of the copy</li>
-   * <li>the client subscribes using the copy specifying the coalescing option</li>
+   * <li>the client activates the copy with the same matching parameters</li>
    * <li>the changes are propagated back to the original subscription</li>
    * </ul>
    */
@@ -309,11 +309,11 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onSubscription")
     .then(() -> {
-      client.subscribeMpn(subCopy, true);
+      client.subscribeMpn(subCopy);
     })
     .awaitUntil("onSubscription copy")
     .awaitUntil('format {"webpush":{"notification":{"title":"my_title_2"}}}')
@@ -340,7 +340,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onSubscriptionError 17 Data Adapter not found")
     .cleanup(this)
@@ -355,7 +355,7 @@ class TestMpnClient extends utest.Test {
     client2.registerForMpn(dev2);
     sub.setTriggerExpression("0==0");
     subListener._onStatusChanged = (status, ts) -> exps.signal('onStatusChanged $status');
-    client2.subscribeMpn(sub, false);
+    client2.subscribeMpn(sub);
     exps
     .then(() -> {
       client2.connect();
@@ -385,7 +385,7 @@ class TestMpnClient extends utest.Test {
     client2.registerForMpn(dev2);
     sub.setTriggerExpression("0==0");
     subListener._onStatusChanged = (status, ts) -> exps.signal('onStatusChanged $status');
-    client2.subscribeMpn(sub, false);
+    client2.subscribeMpn(sub);
     exps
     .then(() -> {
       client2.connect();
@@ -420,7 +420,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged ACTIVE")
     .await("onStatusChanged SUBSCRIBED")
@@ -448,7 +448,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
       client.unsubscribeMpn(sub);
     })
     // .await("onSubscription")
@@ -495,8 +495,8 @@ class TestMpnClient extends utest.Test {
     exps
     .then(() -> {
       client.registerForMpn(device);
-      client.subscribeMpn(sub1, false);
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub1);
+      client.subscribeMpn(sub2);
       client.connect();
     })
     .await("onSubscription sub1", "onTriggered sub2")
@@ -571,8 +571,8 @@ class TestMpnClient extends utest.Test {
     exps
     .then(() -> {
       client.registerForMpn(device);
-      client.subscribeMpn(sub1, false);
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub1);
+      client.subscribeMpn(sub2);
       client.connect();
     })
     .await("onSubscription sub1", "onTriggered sub2")
@@ -647,8 +647,8 @@ class TestMpnClient extends utest.Test {
     exps
     .then(() -> {
       client.registerForMpn(device);
-      client.subscribeMpn(sub1, false);
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub1);
+      client.subscribeMpn(sub2);
       client.connect();
     })
     .await("onSubscription sub1", "onTriggered sub2")
@@ -695,7 +695,7 @@ class TestMpnClient extends utest.Test {
       client.registerForMpn(device);
       // this expression is always true because the counter is >= 0
       sub.setTriggerExpression("Integer.parseInt(${count}) > -1");
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged ACTIVE")
     .await("onStatusChanged SUBSCRIBED")
@@ -731,7 +731,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged ACTIVE")
     .await("onStatusChanged SUBSCRIBED")
@@ -777,6 +777,7 @@ class TestMpnClient extends utest.Test {
     sub2.setItems(["count"]);
     sub2.setFields(["count"]);
     sub2.setNotificationFormat(descriptor);
+    sub2.setTriggerExpression("Integer.parseInt(${count}) < -1");
     var sub2Listener = new BaseMpnSubscriptionListener();
     sub2.addListener(sub2Listener);
     sub2Listener._onSubscription = () -> exps.signal("onSubscription sub2");
@@ -784,8 +785,8 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.registerForMpn(device);
       client.connect();
-      client.subscribeMpn(sub1, false);
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub1);
+      client.subscribeMpn(sub2);
     })
     .await("onSubscription sub1", "onSubscription sub2")
     .then(() -> {
@@ -841,11 +842,11 @@ class TestMpnClient extends utest.Test {
     })
     .await("onSubscriptionsUpdated 0")
     .then(() -> {
-      client.subscribeMpn(sub1, false);
+      client.subscribeMpn(sub1);
     })
     .await("onSubscriptionsUpdated 1")
     .then(() -> {
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub2);
     })
     .await("onSubscriptionsUpdated 2")
     .then(() -> {
@@ -869,7 +870,7 @@ class TestMpnClient extends utest.Test {
       client.connect();
       client.registerForMpn(device);
       equals("UNKNOWN", sub.getStatus());
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
       equals("ACTIVE", sub.getStatus());
     })
     .await("onStatusChanged ACTIVE")
@@ -962,11 +963,11 @@ class TestMpnClient extends utest.Test {
     })
     .await("onSubscriptionsUpdated 0")
     .then(() -> {
-      client.subscribeMpn(sub1, false);
+      client.subscribeMpn(sub1);
     })
     .await("onSubscriptionsUpdated 1")
     .then(() -> {
-      client.subscribeMpn(sub2, false);
+      client.subscribeMpn(sub2);
     })
     .await("onSubscriptionsUpdated 2")
     .then(() -> {
@@ -994,7 +995,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
       client.unsubscribeMpn(sub);
     })
     .await("onSubscriptionError 55 The request was discarded because the operation could not be completed")
@@ -1012,7 +1013,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged REGISTERED")
     .await("onSubscription")
@@ -1038,7 +1039,7 @@ class TestMpnClient extends utest.Test {
     .then(() -> {
       client.connect();
       client.registerForMpn(device);
-      client.subscribeMpn(sub, false);
+      client.subscribeMpn(sub);
     })
     .await("onStatusChanged REGISTERED")
     .await("onSubscription")

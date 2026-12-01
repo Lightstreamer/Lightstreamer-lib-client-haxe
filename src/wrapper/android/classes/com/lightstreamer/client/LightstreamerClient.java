@@ -481,7 +481,7 @@ public class LightstreamerClient {
 
   /**
    * Operation method that registers the MPN device on the server's MPN Module.<BR>
-   * By registering an MPN device, the client enables MPN functionalities such as {@link #subscribe(MpnSubscription, boolean)}.
+   * By registering an MPN device, the client enables MPN functionalities such as {@link #subscribe(MpnSubscription)}.
    * 
    * @general_edition_note MPN is an optional feature, available depending on Edition and License Type.
    * To know what features are enabled by your license, please see the License tab of the Monitoring Dashboard (by default,
@@ -493,7 +493,7 @@ public class LightstreamerClient {
    * @param device An {@link MpnDevice} instance, carrying all the information about the MPN device.
    * @throws IllegalArgumentException if the specified device is null.
    * 
-   * @see #subscribe(MpnSubscription, boolean)
+   * @see #subscribe(MpnSubscription)
    */
   public void registerForMpn(@Nonnull final MpnDevice device) {
     delegate.registerForMpn(device.delegate);
@@ -504,13 +504,9 @@ public class LightstreamerClient {
    * This operation adds the {@link MpnSubscription} to the list of "active" subscriptions. MPN subscriptions are activated on the server as soon as possible
    * (i.e. as soon as there is a session available and subsequently as soon as the MPN device registration succeeds). Differently than real-time subscriptions,
    * MPN subscriptions are persisted on the server's MPN Module database and survive the session they were created on.<BR>
-  * If the <code>coalescing</code> flag is <i>set</i>, the activation of two MPN subscriptions with the same Adapter Set, Data Adapter, item list, field list and trigger expression will be
-   * considered the same MPN subscription. Activating two such subscriptions will result in the second activation modifying the first MpnSubscription (that
-   * could have been issued within a previous session). If the <code>coalescing</code> flag is <i>not set</i>, two activations are always considered different MPN subscriptions,
-  * whatever the Adapter Set, Data Adapter, item list, field list and trigger expression are set.<BR>
-   * The rationale behind the <code>coalescing</code> flag is to allow simple apps to always activate their MPN subscriptions when the app starts, without worrying if
-   * the same subscriptions have been activated before or not. In fact, since MPN subscriptions are persistent, if they are activated every time the app starts and
-   * the <code>coalescing</code> flag is not set, every activation is a <i>new</i> MPN subscription, leading to multiple push notifications for the same event.
+   * MPN subscriptions are coalescing: if the server already holds an MPN subscription with the same Adapter Set, Data Adapter, items, fields, mode and
+   * trigger expression (possibly activated in a previous session), activating a new one does not create a duplicate. Instead, the existing
+   * subscription is updated with the new properties and keeps its subscription ID. Otherwise, a new MPN subscription is created.
    * 
    * @general_edition_note MPN is an optional feature, available depending on Edition and License Type.
    * To know what features are enabled by your license, please see the License tab of the Monitoring Dashboard (by default,
@@ -524,18 +520,16 @@ public class LightstreamerClient {
    * A successful subscription to the server will be notified through an {@link com.lightstreamer.client.mpn.MpnSubscriptionListener#onSubscription()} event.
    * 
    * @param subscription An MpnSubscription object, carrying all the information to route real-time data via push notifications.
-   * @param coalescing A flag that specifies if the MPN subscription must coalesce with any pre-existing MPN subscription with the same Adapter Set, Data Adapter,
-  * item list, field list and trigger expression.
-  * @throws IllegalStateException if the given MPN subscription does not contain an explicit field list.
-  * @throws IllegalStateException if the given MPN subscription does not contain an explicit item list.
+   * @throws IllegalStateException if the given MPN subscription does not contain a field list/field schema.
+   * @throws IllegalStateException if the given MPN subscription does not contain a item list/item group.
    * @throws IllegalStateException if there is no MPN device registered.
    * @throws IllegalStateException if the given MPN subscription is already active.
    * 
    * @see #unsubscribe(MpnSubscription)
    * @see #unsubscribeMpnSubscriptions(String)
    */
-  public void subscribe(@Nonnull final MpnSubscription subscription, final boolean coalescing) {
-    delegate.subscribeMpn(subscription.delegate, coalescing);
+  public void subscribe(@Nonnull final MpnSubscription subscription) {
+    delegate.subscribeMpn(subscription.delegate);
   }
   
   /**
@@ -554,7 +548,7 @@ public class LightstreamerClient {
    * @throws IllegalStateException if the given MPN subscription is not active.
    * @throws IllegalStateException if there is no MPN device registered.
    * 
-   * @see #subscribe(MpnSubscription, boolean)
+   * @see #subscribe(MpnSubscription)
    * @see #unsubscribeMpnSubscriptions(String)
    */
   public void unsubscribe(@Nonnull final MpnSubscription subscription) {
@@ -583,7 +577,7 @@ public class LightstreamerClient {
    * @throws IllegalArgumentException if the given filter is not valid.
    * @throws IllegalStateException if there is no MPN device registered.
    * 
-   * @see #subscribe(MpnSubscription, boolean)
+   * @see #subscribe(MpnSubscription)
    * @see #unsubscribe(MpnSubscription)
    */
   public void unsubscribeMpnSubscriptions(@Nullable final String filter) {

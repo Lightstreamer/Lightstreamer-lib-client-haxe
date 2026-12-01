@@ -268,10 +268,6 @@ class RequestBuilder {
     addParam("PN_trigger", val);
   }
 
-  public function PN_coalescing(val: Bool) {
-    addParam("PN_coalescing", val);
-  }
-
   public function PN_subscriptionId(val: String) {
     addParam("PN_subscriptionId", val);
   }

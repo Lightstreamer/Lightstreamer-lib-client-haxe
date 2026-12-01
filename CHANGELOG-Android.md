@@ -27,6 +27,8 @@ Second-level COMMAND stale, resume, and Data Adapter loss notifications are igno
 - `63`: The Data Adapter refused the subscription.
 - `64`: The Data Adapter threw an unchecked exception while managing the subscription request.
 
+**Breaking change:** `LightstreamerClient.subscribe(MpnSubscription)` no longer takes a boolean argument. Remove it from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
+
 
 ## 5.3.3
 *Compatible with Lightstreamer Server since 7.4.0.*<br/>

@@ -49,7 +49,7 @@ public interface MpnSubscriptionListener {
      * Event handler called when an {@link MpnSubscription} has been successfully subscribed to on the server's MPN Module.<BR>
      * This event handler is always called before other events related to the same subscription.<BR>
      * Note that this event can be called multiple times in the life of an MpnSubscription instance only in case it is subscribed multiple times
-     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription, boolean)}. Two consecutive calls 
+     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription)}. Two consecutive calls
      * to this method are not possible, as before a second <code>onSubscription()</code> event an {@link #onUnsubscription()} event is always fired.
      */
     public void onSubscription();
@@ -58,7 +58,7 @@ public interface MpnSubscriptionListener {
      * Event handler called when an {@link MpnSubscription} has been successfully unsubscribed from on the server's MPN Module.<BR>
      * After this call no more events can be received until a new {@link #onSubscription()} event.<BR>
      * Note that this event can be called multiple times in the life of an MpnSubscription instance only in case it is subscribed multiple times
-     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription, boolean)}. Two consecutive calls 
+     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription)}. Two consecutive calls
      * to this method are not possible, as before a second <code>onUnsubscription()</code> event an {@link #onSubscription()} event is always fired.
      */
     public void onUnsubscription();
@@ -119,7 +119,7 @@ public interface MpnSubscriptionListener {
      * For this event to be called the MpnSubscription must have a trigger expression set and it must have been evaluated to true at
      * least once.<BR>
      * Note that this event can be called multiple times in the life of an MpnSubscription instance only in case it is subscribed multiple times
-     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription, boolean)}. Two consecutive calls 
+     * through {@link com.lightstreamer.client.LightstreamerClient#unsubscribe(MpnSubscription)} and {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription)}. Two consecutive calls
      * to this method are not possible.<BR>
      * Note also that in some server clustering configurations this event may not be called. The corresponding push notification is always sent, though.
      * 
@@ -148,7 +148,7 @@ public interface MpnSubscriptionListener {
     /**
      * Event handler called each time the value of a property of {@link MpnSubscription} is changed.<BR>
      * Properties can be modified by direct calls to their setter or by server sent events. A property may be changed by a server sent event when the MPN subscription is
-     * modified, or when two MPN subscriptions coalesce (see {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription, boolean)}).
+     * modified, or when two MPN subscriptions coalesce (see {@link com.lightstreamer.client.LightstreamerClient#subscribe(MpnSubscription)}).
      * 
      * @param propertyName The name of the changed property. It can be one of the following:<ul>
      * <li><code>mode</code></li>

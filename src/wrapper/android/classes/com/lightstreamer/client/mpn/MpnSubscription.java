@@ -30,7 +30,7 @@ import com.lightstreamer.client.mpn.LSMpnSubscription;
  * In order to successfully subscribe an MPN subscription, first an MpnDevice must be created and registered on the LightstreamerClient with
  * {@link LightstreamerClient#registerForMpn(MpnDevice)}.<BR>
  * After creation, an MpnSubscription object is in the "inactive" state. When an MpnSubscription object is subscribed to on an LightstreamerClient
- * object, through the {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} method, its state switches to "active". This means that the subscription request
+ * object, through the {@link LightstreamerClient#subscribe(MpnSubscription)} method, its state switches to "active". This means that the subscription request
  * is being sent to the Lightstreamer Server. Once the server accepted the request, it begins to send real-time events via native push notifications and
  * the MpnSubscription object switches to the "subscribed" state.<BR>
  * If a trigger expression is set, the MPN subscription does not send any push notifications until the expression evaluates to true. When this happens,
@@ -55,7 +55,7 @@ public class MpnSubscription {
 
     /**
      * Creates an object to be used to describe an MPN subscription that is going to be subscribed to through the MPN Module of Lightstreamer Server.<BR>
-     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} in order to bring the MPN subscription to "active" state.<BR>
+     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription)} in order to bring the MPN subscription to "active" state.<BR>
      * Note that all of the methods used to describe the subscription to the server can only be called while the instance is in the "inactive" state.
      *
      * @param subscriptionMode The subscription mode for the items, required by Lightstreamer Server. Permitted values are:<ul>
@@ -74,7 +74,7 @@ public class MpnSubscription {
 
     /**
      * Creates an object to be used to describe an MPN subscription that is going to be subscribed to through the MPN Module of Lightstreamer Server.<BR>
-     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} in order to bring the MPN subscription to "active" state.<BR>
+     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription)} in order to bring the MPN subscription to "active" state.<BR>
      * Note that all of the methods used to describe the subscription to the server can only be called while the instance is in the "inactive" state.
      * 
      * @param subscriptionMode The subscription mode for the items, required by Lightstreamer Server. Permitted values are:<ul>
@@ -93,7 +93,7 @@ public class MpnSubscription {
 
     /**
      * Creates an object to be used to describe an MPN subscription that is going to be subscribed to through the MPN Module of Lightstreamer Server.<BR>
-     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} in order to bring the MPN subscription to "active" state.<BR>
+     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription)} in order to bring the MPN subscription to "active" state.<BR>
      * Note that all of the methods used to describe the subscription to the server can only be called while the instance is in the "inactive" state.
     * Configure explicit item and field lists with {@link #setItems(String[])} and {@link #setFields(String[])} before subscribing.
      * 
@@ -109,7 +109,7 @@ public class MpnSubscription {
 
     /**
      * Creates an MpnSubscription object copying subscription mode, items, fields and data adapter from the specified real-time subscription.<BR>
-     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} in order to bring the MPN subscription to "active" state.<BR>
+     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription)} in order to bring the MPN subscription to "active" state.<BR>
      * Note that all of the methods used to describe the subscription to the server, except {@link #setTriggerExpression(String)} and {@link #setNotificationFormat(String)}, can only be called while the instance is in the "inactive" state.
      * 
      * @param copyFrom The Subscription object to copy properties from.
@@ -122,7 +122,7 @@ public class MpnSubscription {
     /**
      * Creates an MPNSubscription object copying all properties from the specified MPN subscription.
      *
-     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} in order to bring the MPN subscription to "active" state.
+     * The object can be supplied to {@link LightstreamerClient#subscribe(MpnSubscription)} in order to bring the MPN subscription to "active" state.
      *
      * Note that all of the methods used to describe the subscription to the server, except {@link #setTriggerExpression(String)} and {@link #setNotificationFormat(String)}, can only be called while the instance is in the "inactive" state.
      * 
@@ -291,7 +291,7 @@ public class MpnSubscription {
     /**
      * Checks if the MpnSubscription is currently "active" or not.<BR>
      * Most of the MpnSubscription properties cannot be modified if an MpnSubscription is "active".<BR>
-     * The status of an MpnSubscription is changed to "active" through the {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} method and back to "inactive"
+     * The status of an MpnSubscription is changed to "active" through the {@link LightstreamerClient#subscribe(MpnSubscription)} method and back to "inactive"
      * through the {@link LightstreamerClient#unsubscribe(MpnSubscription)} and {@link LightstreamerClient#unsubscribeMpnSubscriptions(String)} ones.
      * 
      * @lifecycle This method can be called at any time.
@@ -299,7 +299,7 @@ public class MpnSubscription {
      * @return true if the MpnSubscription is currently "active", false otherwise.
      * 
      * @see #getStatus()
-     * @see LightstreamerClient#subscribe(MpnSubscription, boolean)
+     * @see LightstreamerClient#subscribe(MpnSubscription)
      * @see LightstreamerClient#unsubscribe(MpnSubscription)
      * @see LightstreamerClient#unsubscribeMpnSubscriptions(String)
      */
@@ -329,7 +329,7 @@ public class MpnSubscription {
      * Checks if the MpnSubscription is currently triggered or not.<BR>
      * This flag is switched to true when a trigger expression has been set and it evaluated to true at least once. For this to happen, the subscription
      * must already be in "active" and "subscribed" states. It is switched back to false if the subscription is modified with a
-     * {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} call on a copy of it, deleted with {@link LightstreamerClient#unsubscribe(MpnSubscription)} or
+     * {@link LightstreamerClient#subscribe(MpnSubscription)} call on a copy of it, deleted with {@link LightstreamerClient#unsubscribe(MpnSubscription)} or
      * {@link LightstreamerClient#unsubscribeMpnSubscriptions(String)} calls, and server sent subscription events.
      * 
      * @lifecycle This method can be called at any time.
@@ -337,7 +337,7 @@ public class MpnSubscription {
      * @return true if the MpnSubscription's trigger expression has been evaluated to true at least once, false otherwise.
      * 
      * @see #getStatus()
-     * @see LightstreamerClient#subscribe(MpnSubscription, boolean)
+     * @see LightstreamerClient#subscribe(MpnSubscription)
      * @see LightstreamerClient#unsubscribe(MpnSubscription)
      * @see LightstreamerClient#unsubscribeMpnSubscriptions(String)
      */
@@ -629,9 +629,8 @@ public class MpnSubscription {
      * The ID is available only after the MPN subscription has been successfully subscribed on the server. I.e. when its status is <code>SUBSCRIBED</code> or
      * <code>TRIGGERED</code>.<BR>
      * Note: more than one MpnSubscription may exists at any given time referring to the same MPN subscription, and thus with the same subscription ID.
-     * For instance, copying an MpnSubscription with the copy initializer creates a second MpnSubscription instance with the same subscription ID. Also,
-     * the <code>coalescing</code> flag of {@link LightstreamerClient#subscribe(MpnSubscription, boolean)} may cause the assignment of a pre-existing MPN subscription ID 
-     * to the new subscription.<BR>
+     * When an activation through {@link LightstreamerClient#subscribe(MpnSubscription)} matches an existing subscription, the new instance receives the
+     * existing subscription ID.<BR>
      * Two MpnSubscription objects with the same subscription ID always represent the same server-side MPN subscription. It is the client's duty to keep the status
      * and properties of these objects up to date and aligned.
      * 
