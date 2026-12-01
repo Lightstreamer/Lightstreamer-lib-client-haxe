@@ -88,7 +88,7 @@ private class State {
 }
 
 private enum CtorArgs {
-  Ctor1(sub: MpnSubscription, coalescing: Bool, client: MpnClientMachine);
+  Ctor1(sub: MpnSubscription, client: MpnClientMachine);
   Ctor2(mpnSubId: String, client: MpnClientMachine);
 }
 
@@ -97,7 +97,6 @@ class MpnSubscriptionManager implements Encodable {
   final state: State;
   final lock: RLock;
   public final m_subId: Null<Int>;
-  final m_coalescing: Bool;
   var m_lastActivateReqId: Null<Int>;
   var m_lastConfigureReqId: Null<Int>;
   var m_lastDeactivateReqId: Null<Int>;
@@ -110,13 +109,11 @@ class MpnSubscriptionManager implements Encodable {
 
   public function new(args: CtorArgs) {
     var sub: Null<MpnSubscription> = null;
-    var coalescing: Null<Bool> = null;
     var client: Null<MpnClientMachine> = null;
     var mpnSubId: Null<String> = null;
     switch args {
-    case Ctor1(_sub, _coalescing, _client):
+    case Ctor1(_sub, _client):
       sub = _sub;
-      coalescing = _coalescing;
       client = _client;
     case Ctor2(_mpnSubId, _client):
       mpnSubId = _mpnSubId;
@@ -125,7 +122,6 @@ class MpnSubscriptionManager implements Encodable {
     if (mpnSubId == null) {
       lock = client.lock;
       m_subId = client.generateFreshSubId();
-      m_coalescing = coalescing;
       m_initFormat = sub.getNotificationFormat();
       m_initTrigger = sub.getTriggerExpression();
       m_subscription = sub;
@@ -136,7 +132,6 @@ class MpnSubscriptionManager implements Encodable {
     } else {
       lock = client.lock;
       m_subId = null;
-      m_coalescing = false;
       m_initFormat = null;
       m_initTrigger = null;
       m_subscription = @:nullSafety(Off) new MpnSubscription(Merge, (null : NativeArray<String>), (null: NativeArray<String>));
@@ -737,12 +732,6 @@ class MpnSubscriptionManager implements Encodable {
     if (trigger != null) {
       req.PN_trigger(trigger);
     }
-    // TODO Remove support for non-coalescing subscriptions.
-    // if (m_coalescing) {
-    //   req.PN_coalescing(true);
-    // }
-    // Temporarily, the parameter is forced to true.
-    req.PN_coalescing(true);
     protocolLogger.logInfo('Sending MPNSubscription activate: $req');
     return req.getEncodedString();
   }

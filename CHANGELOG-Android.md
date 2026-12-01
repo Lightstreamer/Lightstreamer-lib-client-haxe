@@ -1,5 +1,9 @@
 # Lightstreamer Android Client Changelog
 
+## Unreleased
+
+**Breaking change:** `LightstreamerClient.subscribe(MpnSubscription)` no longer takes a boolean argument. Remove it from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
+
 ## 5.3.2
 *Compatible with Lightstreamer Server since 7.4.0.*<br/>
 *Compatible with Android 8 (API level 26) or greater.*<br/>

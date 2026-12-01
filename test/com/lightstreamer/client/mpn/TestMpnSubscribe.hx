@@ -143,6 +143,32 @@ class TestMpnSubscribe extends utest.Test {
     .verify();
   }
 
+  function testActivateOmitsCoalescing(async: utest.Async) {
+    var sub = new MpnSubscription("MERGE", ["i1"], ["f1"]);
+    sub.setNotificationFormat("fmt");
+    exps
+    .then(() -> {
+      client.registerForMpn(device);
+      client.connect();
+    })
+    .await("ws.init http://server/lightstreamer")
+    .then(() -> ws.onOpen())
+    .await("wsok")
+    .await("create_session\r\nLS_adapter_set=TEST&LS_cid=mgQkwtwdysogQz2BJ4Ji%20kOj2Bg&LS_send_sync=false&LS_cause=api")
+    .then(() -> {
+      ws.onText("WSOK");
+      ws.onText("CONOK,sid,70000,5000,*");
+    })
+    .await("control\r\nLS_reqId=1&LS_op=register&PN_type=Google&PN_appId=com.example.testapp&PN_deviceToken=tok")
+    .then(() -> ws.onText("MPNREG,devid,adapter"))
+    .await("control\r\nLS_reqId=2&LS_op=add&LS_subId=1&LS_mode=MERGE&LS_group=DEV-devid&LS_schema=status%20status_timestamp&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
+    .await("control\r\nLS_reqId=3&LS_op=add&LS_subId=2&LS_mode=COMMAND&LS_group=SUBS-devid&LS_schema=key%20command&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
+    .then(() -> client.subscribeMpn(sub))
+    .await("control\r\nLS_reqId=4&LS_op=activate&LS_subId=3&LS_mode=MERGE&LS_group=i1&LS_schema=f1&PN_deviceId=devid&PN_notificationFormat=fmt")
+    .then(() -> async.completed())
+    .verify();
+  }
+
   function testEarlyDeletion(async: utest.Async) {
     exps
     .then(() -> {    

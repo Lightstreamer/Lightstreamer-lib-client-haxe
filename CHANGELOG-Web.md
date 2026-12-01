@@ -1,5 +1,9 @@
 # Lightstreamer Web Client Changelog
 
+## Unreleased
+
+**Breaking change:** `LightstreamerClient.subscribeMpn` now takes only the MPN subscription. Remove the boolean argument from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
+
 ## 9.2.3
 *Compatible with Lightstreamer Server since 7.4.0*<br/>
 *Compatible with Chrome 72+*<br/>

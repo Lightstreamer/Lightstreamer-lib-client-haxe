@@ -1032,7 +1032,7 @@ class MpnClientMachine extends ClientMachine {
     evtExtMpnRegister();
   }
 
-  public function subscribeMpn(mpnSubscription: MpnSubscription, coalescing: Bool) {
+  public function subscribeMpn(mpnSubscription: MpnSubscription) {
     if (mpn_device == null) {
       throw new IllegalStateException(NO_DEVICE);
     }
@@ -1048,8 +1048,8 @@ class MpnClientMachine extends ClientMachine {
     if (mpnSubscription.getFields() == null && mpnSubscription.getFieldSchema() == null) {
       throw new IllegalArgumentException("Specify property 'fields' or 'fieldSchema'");
     }
-    var sm = new MpnSubscriptionManager(Ctor1(mpnSubscription, coalescing, this));
-    actionLogger.logInfo('MPN Subscription requested: subId: ${sm.m_subId} $mpnSubscription coalescing: $coalescing');
+    var sm = new MpnSubscriptionManager(Ctor1(mpnSubscription, this));
+    actionLogger.logInfo('MPN Subscription requested: subId: ${sm.m_subId} $mpnSubscription');
     sm.evtExtMpnSubscribe();
   }
 

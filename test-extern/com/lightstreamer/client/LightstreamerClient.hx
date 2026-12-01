@@ -68,7 +68,7 @@ extern class LightstreamerClient {
    #if LS_MPN
    public function registerForMpn(mpnDevice: MpnDevice): Void;
   
-    public function subscribeMpn(mpnSubscription: MpnSubscription, coalescing: Bool): Void;
+    public function subscribeMpn(mpnSubscription: MpnSubscription): Void;
   
     public function unsubscribeMpn(mpnSubscription: MpnSubscription): Void;
   

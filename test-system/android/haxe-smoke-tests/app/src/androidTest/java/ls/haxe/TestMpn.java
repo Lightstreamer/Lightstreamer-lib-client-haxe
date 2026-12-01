@@ -173,8 +173,8 @@ public class TestMpn {
         sub2.setNotificationFormat(descriptor);
         sub2.setTriggerExpression("Integer.parseInt(${count}) < -2");
 
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
 
         lsMonitor.awaitUntil(new Condition() {
             public boolean test() {
@@ -297,7 +297,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onSubscriptionsUpdated");
         subMonitor.await("SIGNAL => onStatusChanged SUBSCRIBED");
         subMonitor.await("SIGNAL => onSubscription");
@@ -371,7 +371,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         subMonitor.await("SIGNAL => onSubscription");
 
         /* check cached subscriptions */
@@ -436,7 +436,7 @@ public class TestMpn {
         client.connect();
         client.registerForMpn(device);
         sub.setTriggerExpression("true"); // so we are sure that the item becomes triggered
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         subMonitor.await("SIGNAL => onTriggered");
 
         /* modify the subscription */
@@ -454,7 +454,7 @@ public class TestMpn {
     }
 
     /**
-     * Verifies that, when the client overrides an active subscription using the coalescing option, the changes
+     * Verifies that, when the client activates a matching MPN subscription, the changes
      * are propagated back to the subscription.
      * <p>
      * The following scenario is exercised:
@@ -462,7 +462,7 @@ public class TestMpn {
      * <li>the client subscribes to an item</li>
      * <li>the client creates a copy of the subscription</li>
      * <li>the client modifies a few parameters of the copy</li>
-     * <li>the client subscribes using the copy specifying the coalescing option</li>
+     * <li>the client activates the copy with the same matching parameters</li>
      * <li>the changes are propagated back to the original subscription</li>
      * </ul>
      */
@@ -500,7 +500,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         subMonitor.await("SIGNAL => onSubscription");
 
         /* check cached subscriptions */
@@ -533,9 +533,10 @@ public class TestMpn {
                 subCopyMonitor.signal("SIGNAL => (copy) onPropertyChanged " + propertyName);
             }
         });
-        client.subscribe(subCopy, true);
+        client.subscribe(subCopy);
         subCopyMonitor.await("SIGNAL => (copy) onSubscription");
         assertEquals("SUBSCRIBED", subCopy.getStatus());
+        assertEquals(sub.getSubscriptionId(), subCopy.getSubscriptionId());
 
         /* check original subscription */
         lsMonitor.awaitUntil(new Condition() {
@@ -574,7 +575,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onSubscriptionError 17 Data Adapter not found");
     }
 
@@ -595,7 +596,7 @@ public class TestMpn {
                 subMonitor.signal("SIGNAL => onStatusChanged " + status);
             }
         });
-        client2.subscribe(sub, false);
+        client2.subscribe(sub);
         subMonitor.await("SIGNAL => onStatusChanged ACTIVE");
         subMonitor.await("SIGNAL => onStatusChanged SUBSCRIBED");
         client2.disconnect();
@@ -630,7 +631,7 @@ public class TestMpn {
                 subMonitor.signal("SIGNAL => onStatusChanged " + status);
             }
         });
-        client2.subscribe(sub, false);
+        client2.subscribe(sub);
         subMonitor.await("SIGNAL => onStatusChanged ACTIVE");
         subMonitor.await("SIGNAL => onStatusChanged SUBSCRIBED");
         client2.disconnect();
@@ -684,7 +685,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         subMonitor.await("SIGNAL => onSubscription");
         assertEquals("SUBSCRIBED", sub.getStatus());
         lsMonitor.await("SIGNAL => onSubscriptionsUpdated");
@@ -720,7 +721,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         client.unsubscribe(sub);
         // must not fire any listeners
     }
@@ -789,8 +790,8 @@ public class TestMpn {
         });
 
         client.registerForMpn(device);
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
         client.connect();
         sub1Monitor.await("SIGNAL => onSubscription sub1");
         sub2Monitor.await("SIGNAL => onTriggered sub2");
@@ -896,8 +897,8 @@ public class TestMpn {
         });
 
         client.registerForMpn(device);
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
         client.connect();
         sub1Monitor.await("SIGNAL => onSubscription sub1");
         sub2Monitor.await("SIGNAL => onTriggered sub2");
@@ -1003,8 +1004,8 @@ public class TestMpn {
         });
 
         client.registerForMpn(device);
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
         client.connect();
         sub1Monitor.await("SIGNAL => onSubscription sub1");
         sub2Monitor.await("SIGNAL => onTriggered sub2");
@@ -1063,7 +1064,7 @@ public class TestMpn {
         sub.setTriggerExpression("Integer.parseInt(${count}) > -1");
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onStatusChanged TRIGGERED");
         lsMonitor.await("SIGNAL => onTriggered");
         assertTrue(sub.isTriggered());
@@ -1107,7 +1108,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onSubscription");
 
         /* set a trigger on the item */
@@ -1149,9 +1150,10 @@ public class TestMpn {
         sub2.setItems(new String[] {"count"});
         sub2.setFieldSchema("count");
         sub2.setNotificationFormat(descriptor);
+        sub2.setTriggerExpression("Integer.parseInt(${count}) < -1");
 
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
 
         lsMonitor.awaitUntil(new Condition() {
             public boolean test() {
@@ -1205,8 +1207,8 @@ public class TestMpn {
         sub2.setNotificationFormat(descriptor);
         sub2.setTriggerExpression("Integer.parseInt(${count}) < -2");
 
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
 
         lsMonitor.awaitUntil(new Condition() {
             public boolean test() {
@@ -1273,7 +1275,7 @@ public class TestMpn {
 
         assertEquals("UNKNOWN", sub.getStatus());
 
-        client.subscribe(sub, false);
+        client.subscribe(sub);
 
         assertEquals("ACTIVE", sub.getStatus());
 
@@ -1374,8 +1376,8 @@ public class TestMpn {
         sub2.setNotificationFormat(descriptor);
         sub2.setTriggerExpression("Integer.parseInt(${count}) < -2");
 
-        client.subscribe(sub1, false);
-        client.subscribe(sub2, false);
+        client.subscribe(sub1);
+        client.subscribe(sub2);
 
         lsMonitor.await("onSubscriptionsUpdated"); // MPNOK
         lsMonitor.await("onSubscriptionsUpdated"); // MPNOK
@@ -1430,7 +1432,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         client.unsubscribe(sub);
         lsMonitor.await("SIGNAL => onSubscriptionError 55 The request was discarded because the operation could not be completed");
     }
@@ -1461,7 +1463,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onSubscription");
         sub.setTriggerExpression("1==2");
         client.disconnect();
@@ -1498,7 +1500,7 @@ public class TestMpn {
 
         client.connect();
         client.registerForMpn(device);
-        client.subscribe(sub, false);
+        client.subscribe(sub);
         lsMonitor.await("SIGNAL => onSubscription");
         sub.setNotificationFormat("{}");
         client.disconnect();

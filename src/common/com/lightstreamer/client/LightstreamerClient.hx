@@ -149,9 +149,9 @@ class LSLightstreamerClient {
     machine.registerForMpn(mpnDevice);
   }
 
-  public function subscribeMpn(mpnSubscription: MpnSubscription, coalescing: Bool) {
+  public function subscribeMpn(mpnSubscription: MpnSubscription) {
     var machine = cast(machine, com.lightstreamer.client.internal.MpnClientMachine);
-    machine.subscribeMpn(mpnSubscription, coalescing);
+    machine.subscribeMpn(mpnSubscription);
   }
 
   public function unsubscribeMpn(mpnSubscription: MpnSubscription) {
