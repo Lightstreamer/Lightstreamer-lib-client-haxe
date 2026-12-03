@@ -74,11 +74,11 @@ class TestMpnSubscribe extends utest.Test {
     #end
     subscription.setNotificationFormat("fmt");
     client.registerForMpn(device);
-    raisesEx(() -> client.subscribeMpn(subscription, false), com.lightstreamer.internal.NativeTypes.IllegalArgumentException, "Specify property 'items'");
+    raisesEx(() -> client.subscribeMpn(subscription), com.lightstreamer.internal.NativeTypes.IllegalArgumentException, "Specify property 'items'");
     subscription.setItems(["i1"]);
-    raisesEx(() -> client.subscribeMpn(subscription, false), com.lightstreamer.internal.NativeTypes.IllegalArgumentException, "Specify property 'fields'");
+    raisesEx(() -> client.subscribeMpn(subscription), com.lightstreamer.internal.NativeTypes.IllegalArgumentException, "Specify property 'fields'");
     subscription.setFields(["f1"]);
-    client.subscribeMpn(subscription, false);
+    client.subscribeMpn(subscription);
     equals(true, subscription.isActive());
     strictSame(["i1"], subscription.getItems());
     strictSame(["f1"], subscription.getFields());
@@ -105,7 +105,7 @@ class TestMpnSubscribe extends utest.Test {
     .then(() -> {
       var subscription = new MpnSubscription("MERGE", ["a\tb", "x&y", "%20"], ["f=1", "+"]);
       subscription.setNotificationFormat("fmt");
-      client.subscribeMpn(subscription, false);
+      client.subscribeMpn(subscription);
     })
     .await("control\r\nLS_reqId=4&LS_op=activate&LS_subId=3&LS_mode=MERGE&LS_item=a%09b&x%26y&%2520&LS_field=f%3D1&%2B&PN_deviceId=devid&PN_notificationFormat=fmt")
     .then(() -> async.completed())
@@ -207,10 +207,10 @@ class TestMpnSubscribe extends utest.Test {
     })
     .await("control\r\nLS_reqId=1&LS_op=register&PN_type=Google&PN_appId=com.example.testapp&PN_deviceToken=tok")
     .then(() -> ws.onText("MPNREG,devid,adapter"))
-    .await("control\r\nLS_reqId=2&LS_op=add&LS_subId=1&LS_mode=MERGE&LS_group=DEV-devid&LS_schema=status%20status_timestamp&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
-    .await("control\r\nLS_reqId=3&LS_op=add&LS_subId=2&LS_mode=COMMAND&LS_group=SUBS-devid&LS_schema=key%20command&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
+    .await("control\r\nLS_reqId=2&LS_op=add&LS_subId=1&LS_mode=MERGE&LS_item=DEV-devid&LS_field=status&status_timestamp&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
+    .await("control\r\nLS_reqId=3&LS_op=add&LS_subId=2&LS_mode=COMMAND&LS_item=SUBS-devid&LS_field=key&command&LS_data_adapter=adapter&LS_snapshot=true&LS_requested_max_frequency=unfiltered&LS_ack=false")
     .then(() -> client.subscribeMpn(sub))
-    .await("control\r\nLS_reqId=4&LS_op=activate&LS_subId=3&LS_mode=MERGE&LS_group=i1&LS_schema=f1&PN_deviceId=devid&PN_notificationFormat=fmt")
+    .await("control\r\nLS_reqId=4&LS_op=activate&LS_subId=3&LS_mode=MERGE&LS_item=i1&LS_field=f1&PN_deviceId=devid&PN_notificationFormat=fmt")
     .then(() -> async.completed())
     .verify();
   }
