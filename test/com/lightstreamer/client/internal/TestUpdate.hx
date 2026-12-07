@@ -80,6 +80,10 @@ class TestUpdate extends utest.Test {
 
   function testUnquote() {
     equals("", unquote(""));
+    // strings without percent-encoded sequences are returned as they are
+    equals("EUR/USD 1.0842", unquote("EUR/USD 1.0842"));
+    equals("%", unquote("%25"));
+    equals("100%", unquote("100%25"));
     equals("☺", unquote("☺")); // unicode code point U+263A
     equals("☺", unquote("%E2%98%BA"));
     equals("baràè", unquote("baràè"));
