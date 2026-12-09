@@ -158,6 +158,11 @@ private function checkedIndexOf(s: String, needle: String, ?startIndex:Int): Int
  * the UTF-8 encoding of the character 'è'.
  */
 function unquote(s: String): String {
+  // fast path: a string without percent-encoded sequences needs no decoding.
+  // This is the common case for field values and avoids a round trip through a byte array.
+  if (s.indexOf("%") == -1) {
+    return s;
+  }
   // to save space and time the input byte sequence is also used to store the converted byte sequence.
   // this is possible because the length of the converted sequence is equal to or shorter than the original one.
   var bb = Bytes.ofString(s, Encoding.UTF8);
