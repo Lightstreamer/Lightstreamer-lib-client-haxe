@@ -130,6 +130,14 @@ Suppressed the unsolicited console outputs produced by the library.
 Rewritten the whole Client SDK in the cross-platform programming language Haxe, which allows to share the core features with the other Client SDKs and at the same time to add functionalities specific to this platform.<br>
 The old library is still available [here](https://github.com/Lightstreamer/Lightstreamer-lib-client-java).
 
+**Websocket-first:** Replaced the two-step HTTP-to-WebSocket connection setup with direct WebSocket session creation while preserving automatic HTTP fallback.
+Most clients now establish a streaming channel in a single connection, reducing session initiation latency and overhead.
+A noticeable consequence of the change is that, when a Load Balancer is in place and a "control link address" is configured on the Server, most of the streaming activity will now be expected on sockets opened towards the balancer endpoint, whereas, before, the whole streaming activity flowed on sockets opened towards the control link address.
+
+Changed the policy for destroy requests: the client sends them over WebSocket only, not over HTTP.
+
+Improved bandwidth usage by sending the parameter `LS_send_sync=false` when the property `ConnectionOptions.slowingEnabled` is set to false.
+
 The "compact" variant of this library has been discontinued. 
 The last version available was 4.2.6.
 
