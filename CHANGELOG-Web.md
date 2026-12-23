@@ -13,7 +13,7 @@
 
 **Changed (breaking):** Removed Item Group and Field Schema support, including `setItemGroup`, `getItemGroup`, `setFieldSchema`, and `getFieldSchema` from `Subscription` and `MpnSubscription`, and `setCommandSecondLevelFieldSchema` and `getCommandSecondLevelFieldSchema` from `Subscription`. Migrate to explicit lists through the constructors or `setItems`, `setFields`, and `setCommandSecondLevelFields`. Item and field lists must be configured before subscribing or activating MPN subscriptions; constructing an initially unconfigured subscription remains supported.
 
-**New:** Item and field names may now contain any character, including spaces, numeric-only names, reserved characters, and Unicode. Individual names must still be non-empty. This also applies to MPN subscriptions, COMMAND second-level field names, and item names derived from COMMAND keys.
+**New:** Ordinary subscriptions accept any non-empty item or field name, including COMMAND second-level fields and item names derived from COMMAND keys. MPN item and field names must be non-empty and cannot contain a literal space (U+0020); other whitespace, numeric-only names, reserved characters, and Unicode remain allowed.
 
 **New:** Added Data Adapter and Metadata Adapter health notifications through `ClientListener.onDataAdapterStateChange(state, dataAdapterName)` and `ClientListener.onMetadataAdapterStateChange(state)`.
 
@@ -32,6 +32,8 @@ Second-level COMMAND stale, resume, and loss notifications are ignored. Second-l
 - `64`: The Data Adapter threw an unchecked exception while managing the subscription request.
 
 **Breaking change:** `LightstreamerClient.subscribeMpn` now takes only the MPN subscription. Remove the boolean argument from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
+
+**New:** Added `MpnSubscriptionListener.onModification` to notify listeners when an MPN subscription is successfully modified. Added `MpnDeviceListener.onMultipleUnsubscriptions` and `MpnDeviceListener.onMultipleUnsubscriptionsError(errorCode, errorMessage)` to report the success or failure of a bulk MPN unsubscription request.
 
 
 ## 9.2.3
