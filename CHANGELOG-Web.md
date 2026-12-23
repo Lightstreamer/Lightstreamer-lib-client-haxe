@@ -31,7 +31,7 @@ Second-level COMMAND stale, resume, and loss notifications are ignored. Second-l
 - `63`: The Data Adapter refused the subscription.
 - `64`: The Data Adapter threw an unchecked exception while managing the subscription request.
 
-**Breaking change:** `LightstreamerClient.subscribeMpn` now takes only the MPN subscription. Remove the boolean argument from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
+**Changed (breaking):** `LightstreamerClient.subscribeMpn` now takes only the MPN subscription. Remove the boolean argument from existing calls. All MPN subscriptions are coalescing; passing `false` has no replacement.
 
 **New:** Added `MpnSubscriptionListener.onModification` to notify listeners when an MPN subscription is successfully modified. Added `MpnDeviceListener.onMultipleUnsubscriptions` and `MpnDeviceListener.onMultipleUnsubscriptionsError(errorCode, errorMessage)` to report the success or failure of a bulk MPN unsubscription request.
 
