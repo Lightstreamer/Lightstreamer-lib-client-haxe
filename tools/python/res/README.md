@@ -83,7 +83,7 @@ LightstreamerClient.setLoggerProvider(loggerProvider)
 
 ## Compatibility ##
 
-Compatible with Lightstreamer Server since version 7.4.0.
+Compatible with Lightstreamer Server since version 8.0.0-alpha1.
 
 ## Documentation
 

@@ -33,7 +33,7 @@ client.subscribe(sub);
 
 ## Compatibility ##
 
-The library requires Server 7.4.0.
+The library requires Server 8.0.0-alpha1.
 
 ## Documentation ##
 
