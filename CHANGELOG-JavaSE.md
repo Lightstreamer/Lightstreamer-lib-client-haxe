@@ -1,11 +1,11 @@
 # Lightstreamer Java SE Client Changelog
 
-## 6.0.0-alpha.1 (unreleased)
+## 6.0.0-alpha.1
 *Compatible with Lightstreamer Server since 8.0.0-alpha1.*<br/>
 *Compatible with Java 8+.*<br/>
 *Not compatible with code developed with the previous version.*<br/>
 *Requires a Metadata Adapter based on the v9+ Java In-Process Adapter SDK. A pre-v9 Metadata Adapter requires `support_LiteralBased_subscriptions` to be enabled for that adapter (see compatibility notes below).*<br/>
-*Made available on ...*
+*Made available on 23 Dec 2026.*
 
 **Changed (breaking):** Removed Item Group and Field Schema support, including `Subscription.setItemGroup`, `Subscription.getItemGroup`, `Subscription.setFieldSchema`, `Subscription.getFieldSchema`, `Subscription.setCommandSecondLevelFieldSchema`, and `Subscription.getCommandSecondLevelFieldSchema`. Migrate to explicit lists through the constructor or `setItems`, `setFields`, and `setCommandSecondLevelFields`. Item and field lists must be configured before subscribing; constructing an initially unconfigured subscription remains supported.
 

@@ -1,6 +1,6 @@
 # Lightstreamer Web Client Changelog
 
-## 10.0.0-alpha.1 (unreleased)
+## 10.0.0-alpha.1
 *Compatible with Lightstreamer Server since 8.0.0-alpha1.*<br/>
 *Compatible with Chrome 72+*<br/>
 *Compatible with Firefox 65+*<br/>
@@ -9,7 +9,7 @@
 *Compatible with Safari 12.1+*<br/>
 *Not compatible with code developed with the previous version.*<br/>
 *Requires a Metadata Adapter based on the v9+ Java In-Process Adapter SDK. A pre-v9 Metadata Adapter requires `support_LiteralBased_subscriptions` to be enabled for that adapter (see compatibility notes below).*<br/>
-*Made available on ...*
+*Made available on 23 Dec 2026.*
 
 **Changed (breaking):** Removed Item Group and Field Schema support, including `setItemGroup`, `getItemGroup`, `setFieldSchema`, and `getFieldSchema` from `Subscription` and `MpnSubscription`, and `setCommandSecondLevelFieldSchema` and `getCommandSecondLevelFieldSchema` from `Subscription`. Migrate to explicit lists through the constructors or `setItems`, `setFields`, and `setCommandSecondLevelFields`. Item and field lists must be configured before subscribing or activating MPN subscriptions; constructing an initially unconfigured subscription remains supported.
 
